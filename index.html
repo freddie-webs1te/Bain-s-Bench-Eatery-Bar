@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bain's Bench Eatery & Bar</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': 'var(--primary-color)',
+            'primary-hover': 'var(--primary-button-hover-bg-color)',
+            'accent': 'var(--accent-color)',
+            'accent2': 'var(--accent2-color)',
+            'accent3': 'var(--accent3-color)',
+            'accent4': 'var(--accent4-color)',
+            'light-bg': 'var(--light-background-color)',
+            'medium-bg': 'var(--medium-background-color)',
+            'dark-bg': 'var(--dark-background-color)',
+            'dark-text': 'var(--dark-text-color)',
+            'gray-text': 'var(--gray-text-color)',
+            'light-border': 'var(--light-border-color)',
+            'button-text': 'var(--primary-button-text-color)',
+          },
+          fontFamily: {
+            heading: 'var(--font-family-heading)',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    :root {
+      /* Primary Colors */
+      --primary-color: #dc2626;
+      --primary-button-hover-bg-color: #b91c1c;
+      --primary-button-text-color: #ffffff;
+      
+      /* Accent Colors */
+      --accent-color: #f59e0b;
+      --accent2-color: #10b981;
+      --accent3-color: #fbbf24;
+      --accent4-color: #991b1b;
+      
+      /* Background Colors */
+      --light-background-color: #fafafa;
+      --medium-background-color: #f3f4f6;
+      --dark-background-color: #1f2937;
+      
+      /* Text Colors */
+      --dark-text-color: #111827;
+      --gray-text-color: #6b7280;
+      
+      /* Border Colors */
+      --light-border-color: #e5e7eb;
+      
+      /* Typography */
+      --font-family-heading: 'Inter', system-ui, -apple-system, sans-serif;
+      
+      /* Button Styles */
+      --button-rounded-radius: 9999px;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[var(--light-background-color)] text-[var(--dark-text-color)]">
+
+  <!-- Header -->
+  <header id="global-header" class="code-section fixed top-0 left-0 right-0 z-50 bg-[var(--light-background-color)]/95 backdrop-blur-md border-b border-[var(--light-border-color)]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <!-- Logo -->
+        <a href="/" class="flex items-center" data-logo="">
+          <img src="https://assets.ls-assets.com/uploads/5c41b937-7651-4a29-8b50-684559d4df08/1c4796ec-588f-4644-a7aa-2d791a5ca5b6.png?w=768" alt="Bain's Bench Eatery & Bar" class="h-12 lg:h-14 w-auto">
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8">
+          <a href="/menu" class="text-[var(--dark-text-color)] hover:text-[var(--primary-color)] font-medium transition-colors">Menu</a>
+          <a href="/specials" class="text-[var(--dark-text-color)] hover:text-[var(--primary-color)] font-medium transition-colors">Specials</a>
+          <a href="/entertainment" class="text-[var(--dark-text-color)] hover:text-[var(--primary-color)] font-medium transition-colors">Entertainment</a>
+          <a href="/about" class="text-[var(--dark-text-color)] hover:text-[var(--primary-color)] font-medium transition-colors">About Us</a>
+          <a href="/contact" class="text-[var(--dark-text-color)] hover:text-[var(--primary-color)] font-medium transition-colors">Contact</a>
+        </nav>
+
+        <!-- CTA Button - Desktop -->
+        <a href="/reservations" class="hidden lg:inline-flex items-center px-6 py-3 bg-[var(--primary-color)] text-[var(--primary-button-text-color)] font-semibold rounded-[var(--button-rounded-radius)] hover:bg-[var(--primary-button-hover-bg-color)] transition-all duration-300 hover:shadow-lg hover:shadow-[var(--primary-color)]/30">
+          Reserve Your Table
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-toggle" class="lg:hidden p-2 text-[var(--dark-text-color)] hover:text-[var(--primary-color)] transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[var(--light-background-color)] border-t border-[var(--light-border-color)]">
+      <nav class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-3">
+        <a href="/menu" class="text-[var(--dark-text-color)] hover:text-[var(--primary-color)] font-medium py-2 transition-colors">Menu</a>
+        <a href="/specials" class="text-[var(--dark-text-color)] hover:text-[var(--primary-color)] font-medium py-2 transition-colors">Specials</a>
+        <a href="/entertainment" class="text-[var(--dark-text-color)] hover:text-[var(--primary-color)] font-medium py-2 transition-colors">Entertainment</a>
+        <a href="/about" class="text-[var(--dark-text-color)] hover:text-[var(--primary-color)] font-medium py-2 transition-colors">About Us</a>
+        <a href="/contact" class="text-[var(--dark-text-color)] hover:text-[var(--primary-color)] font-medium py-2 transition-colors">Contact</a>
+        <a href="/reservations" class="inline-flex items-center justify-center px-6 py-3 bg-[var(--primary-color)] text-[var(--primary-button-text-color)] font-semibold rounded-[var(--button-rounded-radius)] hover:bg-[var(--primary-button-hover-bg-color)] transition-all mt-2">
+          Reserve Your Table
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="code-section relative min-h-screen flex items-center pt-20 lg:pt-0 bg-[var(--light-background-color)] overflow-hidden" id="silkfkr">
+    <!-- Background decorative elements -->
+    <div class="absolute top-20 right-0 w-96 h-96 bg-[var(--accent-color)]/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-10 w-64 h-64 bg-[var(--primary-color)]/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-0">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-4 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-5 lg:col-start-2 order-2 lg:order-1">
+          <div class="relative">
+            <span class="inline-block px-4 py-2 bg-[var(--primary-color)]/10 text-[var(--primary-color)] font-semibold text-sm rounded-full mb-6">
+              🔥 Famous Burgers & More
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-7xl font-[var(--font-family-heading)] font-bold text-[var(--dark-text-color)] leading-tight mb-6">
+              Where <span class="text-[var(--primary-color)]">Good Food</span> Meets Good Times
+            </h1>
+
+            <p class="text-lg lg:text-xl text-[var(--gray-text-color)] mb-8 max-w-lg">
+              Sink your teeth into our famous burgers, loaded fries, and freshly made breakfasts. Cold drinks, great company, and unforgettable flavours await.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 mb-10">
+              <a href="/menu" class="inline-flex items-center justify-center px-8 py-4 bg-[var(--primary-color)] text-white font-semibold rounded-lg hover:bg-[var(--primary-button-hover-bg-color)] transition-all duration-300 hover:shadow-xl hover:shadow-[var(--primary-color)]/30 hover:-translate-y-1">
+                <span>View Our Menu</span>
+                <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+              </a>
+              <a href="/reservations" class="inline-flex items-center justify-center px-8 py-4 bg-[var(--dark-background-color)] text-white font-semibold rounded-lg hover:bg-[var(--accent4-color)] transition-all duration-300">
+                Book a Table
+              </a>
+            </div>
+
+            <!-- Quick info badges -->
+            <div class="flex flex-wrap gap-4 text-sm">
+              <div class="flex items-center gap-2 text-[var(--gray-text-color)]">
+                <i class="fa-solid fa-clock text-[var(--primary-color)]"></i>
+                <span>Open Daily (Closed Mon)</span>
+              </div>
+              <div class="flex items-center gap-2 text-[var(--gray-text-color)]">
+                <i class="fa-solid fa-fire text-[var(--primary-color)]"></i>
+                <span>Fireplace Lounge</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Content - Hero Image -->
+        <div class="lg:col-span-6 order-1 lg:order-2 relative">
+          <div class="relative">
+            <div class="relative z-10 transform lg:translate-x-8">
+              <img src="https://assets.ls-assets.com/provider/istock/2206834241.jpg?w=1200" alt="Beautifully served burger and fries" class="w-full max-w-lg lg:max-w-xl mx-auto lg:mx-0 lg:ml-auto rounded-3xl shadow-2xl">
+
+              <!-- Location Card -->
+              <div class="absolute -bottom-6 -left-6 lg:-left-12 bg-white rounded-2xl p-4 shadow-xl z-20 transform rotate-[-3deg] hover:rotate-0 transition-transform duration-300">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 bg-[var(--primary-color)]/10 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-location-dot text-[var(--primary-color)] text-xl"></i>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-[var(--dark-text-color)]">Find Us</p>
+                    <p class="text-sm text-[var(--gray-text-color)]">Blanco, George</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rating Card -->
+              <div class="absolute -top-4 -right-4 lg:-right-8 bg-white rounded-2xl p-3 shadow-xl z-20 transform rotate-[5deg] hover:rotate-0 transition-transform duration-300">
+                <div class="flex items-center gap-2">
+                  <div class="flex text-[var(--accent3-color)]">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                  </div>
+                  <span class="font-bold text-[var(--dark-text-color)]">4.5</span>
+                </div>
+                <p class="text-xs text-[var(--gray-text-color)] mt-1">180 Google Reviews</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+      <i class="fa-solid fa-chevron-down text-[var(--primary-color)] text-2xl"></i>
+    </div>
+  </section>
+
+  <!-- Specials Section -->
+  <section class="code-section relative py-16 lg:py-24 bg-[var(--medium-background-color)] overflow-hidden" id="sub46o">
+    <div class="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-[var(--accent-color)]/10 to-transparent"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12 gap-4">
+        <div>
+          <span class="inline-block px-4 py-1 bg-[var(--primary-color)] text-white text-sm font-medium rounded-full mb-4">
+            Don't Miss Out
+          </span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-[var(--font-family-heading)] font-bold text-[var(--dark-text-color)]">
+            This Week's <span class="text-[var(--primary-color)]">Specials</span>
+          </h2>
+        </div>
+        <a href="/specials" class="inline-flex items-center text-[var(--primary-color)] font-semibold hover:underline">
+          View All Specials
+          <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        <!-- Featured Special -->
+        <div class="md:col-span-2 lg:col-span-2 relative group">
+          <div class="relative overflow-hidden rounded-3xl">
+            <img src="https://assets.ls-assets.com/provider/istock/2220247334.jpg?w=1200" alt="Gourmet burger special" class="w-full h-72 lg:h-96 object-cover transform group-hover:scale-105 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+            <div class="absolute top-4 left-4">
+              <span class="px-4 py-2 bg-[var(--primary-color)] text-white font-bold text-sm rounded-full">LIMITED TIME</span>
+            </div>
+            <div class="absolute bottom-0 left-0 right-0 p-6 lg:p-8">
+              <p class="text-[var(--accent-color)] font-medium mb-2">Valid 16 Oct - 30 Nov</p>
+              <h3 class="text-2xl lg:text-3xl font-[var(--font-family-heading)] font-bold text-white mb-2">Burger Special</h3>
+              <p class="text-white/80 mb-4 max-w-lg">Craving a real burger? Come enjoy our mouthwatering burger special. Fresh, delicious, and made just the way you like it.</p>
+              <a href="/specials" class="inline-flex items-center px-6 py-3 bg-white text-[var(--dark-text-color)] font-semibold rounded-lg hover:bg-[var(--primary-color)] hover:text-white transition-all duration-300">
+                Grab Yours Today
+                <i class="fa-solid fa-arrow-right ml-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Side Special -->
+        <div class="relative group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-shadow duration-300">
+          <div class="h-48 overflow-hidden">
+            <img src="https://assets.ls-assets.com/provider/istock/2255973241.jpg?w=768" alt="BBQ burger with onion rings" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-6">
+            <span class="text-xs font-semibold text-[var(--primary-color)] uppercase tracking-wider">Happy Hour</span>
+            <h4 class="text-xl font-[var(--font-family-heading)] font-bold text-[var(--dark-text-color)] mt-2 mb-2">Great Cocktails</h4>
+            <p class="text-[var(--gray-text-color)] text-sm mb-4">Unwind with our expertly crafted cocktails during happy hour.</p>
+            <div class="flex items-center justify-between">
+              <span class="text-[var(--accent2-color)] font-bold">Cold Drinks, Great Prices</span>
+              <i class="fa-solid fa-champagne-glasses text-[var(--primary-color)] text-xl"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="code-section relative py-16 lg:py-24 bg-[var(--light-background-color)] overflow-hidden" id="sqdp1gv">
+    <div class="absolute -bottom-20 -left-20 w-80 h-80 bg-[var(--primary-color)]/5 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-12 lg:mb-16">
+        <span class="inline-block px-4 py-1 bg-[var(--dark-background-color)] text-white text-sm font-medium rounded-full mb-4">Our Menu</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-[var(--font-family-heading)] font-bold text-[var(--dark-text-color)] mb-4">
+          Made with <span class="text-[var(--primary-color)]">Passion</span>
+        </h2>
+        <p class="text-lg text-[var(--gray-text-color)] max-w-2xl mx-auto">
+          From our famous burgers to loaded fries and freshly made breakfasts — every dish is crafted to deliver unforgettable flavour.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Seven Passes Burgers -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img src="https://assets.ls-assets.com/provider/istock/2220247334.jpg?w=768" alt="Seven Passes Burgers" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <div class="w-10 h-10 bg-[var(--primary-color)] rounded-full flex items-center justify-center mb-3">
+              <i class="fa-solid fa-burger text-white"></i>
+            </div>
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-white mb-1">Seven Passes Burgers</h3>
+            <p class="text-white/80 text-sm">Blue Cheese • Bacon & Avocado • Chilli Chicken Cheese • Double Bench Classic</p>
+          </div>
+          <a href="/menu" class="absolute inset-0 z-10" aria-label="View Burgers"></a>
+        </div>
+
+        <!-- Grills & Ribs -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 sm:translate-y-4">
+          <div class="h-48 overflow-hidden">
+            <img src="https://assets.ls-assets.com/provider/istock/2225742564.jpg?w=768" alt="Grilled steaks and ribs" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <div class="w-10 h-10 bg-[var(--accent3-color)] rounded-full flex items-center justify-center mb-3">
+              <i class="fa-solid fa-drumstick-bite text-[var(--dark-text-color)]"></i>
+            </div>
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-white mb-1">Grills & Ribs</h3>
+            <p class="text-white/80 text-sm">Ribs • Rump Steak • Sirloin • Surf & Turf</p>
+          </div>
+          <a href="/menu" class="absolute inset-0 z-10" aria-label="View Grills"></a>
+        </div>
+
+        <!-- Starters & Favourites -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+          <div class="h-48 overflow-hidden">
+            <img src="https://assets.ls-assets.com/provider/istock/2161001744.jpg?w=768" alt="Chicken strips and starters" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <div class="w-10 h-10 bg-[var(--accent-color)] rounded-full flex items-center justify-center mb-3">
+              <i class="fa-solid fa-star text-white"></i>
+            </div>
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-white mb-1">Starters & Favourites</h3>
+            <p class="text-white/80 text-sm">Jalapeno Poppers • Chicken Strips • Schnitzel Stack</p>
+          </div>
+          <a href="/menu" class="absolute inset-0 z-10" aria-label="View Favourites"></a>
+        </div>
+
+        <!-- Cocktails & Shakes -->
+        <div class="group relative overflow-hidden rounded-2xl bg-white shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 sm:translate-y-4">
+          <div class="h-48 overflow-hidden">
+            <img src="https://assets.ls-assets.com/provider/istock/2208690162.jpg?w=768" alt="Cocktails and beverages" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500">
+          </div>
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-5">
+            <div class="w-10 h-10 bg-[var(--accent2-color)] rounded-full flex items-center justify-center mb-3">
+              <i class="fa-solid fa-martini-glass text-white"></i>
+            </div>
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-white mb-1">Cocktails & Shakes</h3>
+            <p class="text-white/80 text-sm">Strawberry Daiquiri • Freak Shakes • Long Island Iced Tea</p>
+          </div>
+          <a href="/drinks" class="absolute inset-0 z-10" aria-label="View Cocktails"></a>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="/menu" class="inline-flex items-center px-8 py-4 bg-[var(--dark-background-color)] text-white font-semibold rounded-lg hover:bg-[var(--accent4-color)] hover:text-[var(--primary-color)] transition-all duration-300">
+          Explore Full Menu
+          <i class="fa-solid fa-arrow-right ml-2"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Entertainment Section -->
+  <section class="code-section relative py-16 lg:py-24 bg-[var(--dark-background-color)] overflow-hidden" id="sifh7xj">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-[var(--primary-color)]/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-0 w-80 h-80 bg-[var(--accent-color)]/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Image Collage -->
+        <div class="relative">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="col-span-2 relative">
+              <img src="https://assets.ls-assets.com/provider/istock/2161001744.jpg?w=1200" alt="Live entertainment at Bain's Bench" class="w-full h-64 lg:h-80 object-cover rounded-3xl shadow-2xl">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-3xl"></div>
+            </div>
+            <div class="relative transform translate-y-[-2rem]">
+              <img src="https://assets.ls-assets.com/provider/istock/2225742564.jpg?w=768" alt="Great atmosphere" class="w-full h-40 object-cover rounded-2xl shadow-xl">
+            </div>
+            <div class="relative transform translate-y-[-1rem]">
+              <img src="https://assets.ls-assets.com/provider/istock/2246555195.jpg?w=768" alt="Delicious food" class="w-full h-40 object-cover rounded-2xl shadow-xl">
+            </div>
+          </div>
+
+          <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-20">
+            <div class="bg-white rounded-full p-4 shadow-2xl">
+              <div class="flex items-center gap-2 px-4 py-2">
+                <i class="fa-solid fa-music text-[var(--primary-color)] text-2xl animate-pulse"></i>
+                <span class="font-bold text-[var(--dark-text-color)]">Live Music</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content -->
+        <div>
+          <span class="inline-block px-4 py-1 bg-[var(--primary-color)] text-white text-sm font-medium rounded-full mb-4">🎵 Live Entertainment</span>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-[var(--font-family-heading)] font-bold text-white mb-6">
+            Music, Fun & <span class="text-[var(--accent-color)]">Good Vibes</span>
+          </h2>
+          <p class="text-lg text-white/80 mb-8">
+            Don't miss our weekly live entertainment! Enjoy great music, cold drinks, and an unforgettable atmosphere.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 mb-8">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-[var(--primary-color)]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-calendar-week text-[var(--primary-color)]"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Weekly Events</h4>
+                <p class="text-white/60 text-sm">Check our schedule for upcoming nights</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-[var(--accent3-color)]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-fire text-[var(--accent3-color)]"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Fireplace Lounge</h4>
+                <p class="text-white/60 text-sm">Cozy up by the fire</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-[var(--accent-color)]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-users text-[var(--accent-color)]"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Great Crowd</h4>
+                <p class="text-white/60 text-sm">Friends, families & locals</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 bg-[var(--accent2-color)]/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                <i class="fa-solid fa-glass-cheers text-[var(--accent2-color)]"></i>
+              </div>
+              <div>
+                <h4 class="font-semibold text-white">Happy Hour</h4>
+                <p class="text-white/60 text-sm">Specials on drinks</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="/entertainment" class="inline-flex items-center px-8 py-4 bg-[var(--primary-color)] text-white font-semibold rounded-lg hover:bg-[var(--primary-button-hover-bg-color)] transition-all duration-300 hover:shadow-xl hover:shadow-[var(--primary-color)]/30">
+            See Event Schedule
+            <i class="fa-solid fa-arrow-right ml-2"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="code-section relative py-16 lg:py-24 bg-[var(--light-background-color)] overflow-hidden" id="sc5cegk">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-12 lg:mb-16">
+        <span class="inline-block px-4 py-1 bg-[var(--primary-color)]/10 text-[var(--primary-color)] text-sm font-medium rounded-full mb-4">Why Bain's Bench?</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-[var(--font-family-heading)] font-bold text-[var(--dark-text-color)] mb-4">
+          More Than Just a <span class="text-[var(--primary-color)]">Restaurant</span>
+        </h2>
+        <p class="text-lg text-[var(--gray-text-color)] max-w-2xl mx-auto">Where good food, cold drinks, friends and families meet.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Feature 1 -->
+        <div class="relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group">
+          <div class="absolute -top-4 -left-4 w-16 h-16 bg-[var(--primary-color)] rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-6 transition-transform duration-300">
+            <i class="fa-solid fa-fire text-white text-2xl"></i>
+          </div>
+          <div class="pt-8">
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-[var(--dark-text-color)] mb-3">Fireplace Lounge</h3>
+            <p class="text-[var(--gray-text-color)]">Cozy up by our fireplace for the perfect dining experience, rain or shine.</p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group lg:translate-y-6">
+          <div class="absolute -top-4 -left-4 w-16 h-16 bg-[var(--accent3-color)] rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-6 transition-transform duration-300">
+            <i class="fa-solid fa-star text-[var(--dark-text-color)] text-2xl"></i>
+          </div>
+          <div class="pt-8">
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-[var(--dark-text-color)] mb-3">4.5 Star Rated</h3>
+            <p class="text-[var(--gray-text-color)]">Loved by 180+ happy customers on Google. Quality you can trust.</p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group">
+          <div class="absolute -top-4 -left-4 w-16 h-16 bg-[var(--accent-color)] rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-6 transition-transform duration-300">
+            <i class="fa-solid fa-clock text-white text-2xl"></i>
+          </div>
+          <div class="pt-8">
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-[var(--dark-text-color)] mb-3">All Day Dining</h3>
+            <p class="text-[var(--gray-text-color)]">Breakfast, lunch, dinner & brunch — we serve you all day, 6 days a week.</p>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group lg:translate-y-6">
+          <div class="absolute -top-4 -left-4 w-16 h-16 bg-[var(--accent2-color)] rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-6 transition-transform duration-300">
+            <i class="fa-solid fa-music text-white text-2xl"></i>
+          </div>
+          <div class="pt-8">
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-[var(--dark-text-color)] mb-3">Live Entertainment</h3>
+            <p class="text-[var(--gray-text-color)]">Enjoy live music nights and special performances every week.</p>
+          </div>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group">
+          <div class="absolute -top-4 -left-4 w-16 h-16 bg-[var(--dark-background-color)] rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-6 transition-transform duration-300">
+            <i class="fa-solid fa-burger text-white text-2xl"></i>
+          </div>
+          <div class="pt-8">
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-[var(--dark-text-color)] mb-3">Famous Burgers</h3>
+            <p class="text-[var(--gray-text-color)]">Our signature flame-grilled burgers are legendary — try one and see why.</p>
+          </div>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="relative bg-white rounded-3xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 group lg:translate-y-6">
+          <div class="absolute -top-4 -left-4 w-16 h-16 bg-[var(--primary-color)] rounded-2xl flex items-center justify-center shadow-lg transform group-hover:rotate-6 transition-transform duration-300">
+            <i class="fa-solid fa-martini-glass-citrus text-white text-2xl"></i>
+          </div>
+          <div class="pt-8">
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-[var(--dark-text-color)] mb-3">Great Cocktails</h3>
+            <p class="text-[var(--gray-text-color)]">Expertly crafted cocktails with happy hour specials. Perfect for unwinding.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="code-section relative py-16 lg:py-24 overflow-hidden" id="sau3zg">
+    <div class="absolute inset-0">
+      <img src="https://assets.ls-assets.com/provider/istock/2208690162.jpg?w=1920" alt="Restaurant atmosphere" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-black/90"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-[var(--font-family-heading)] font-bold text-white mb-6">
+            Ready to <span class="text-[var(--accent-color)]">Experience</span> Bain's Bench?
+          </h2>
+          <p class="text-lg text-white/80 mb-8 max-w-lg">
+            Book your table today and discover why locals and visitors alike fall in love with our flavours, drinks, and atmosphere.
+          </p>
+
+          <div class="space-y-4 mb-8">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-[var(--primary-color)] rounded-full flex items-center justify-center">
+                <i class="fa-solid fa-phone text-white"></i>
+              </div>
+              <div>
+                <p class="text-white/60 text-sm">Call Us</p>
+                <a href="tel:0441100911" class="text-white font-semibold text-lg hover:text-[var(--accent-color)] transition-colors">044 110 0911</a>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center">
+                <i class="fa-solid fa-location-dot text-white"></i>
+              </div>
+              <div>
+                <p class="text-white/60 text-sm">Visit Us</p>
+                <p class="text-white font-semibold">R404, Blanco, George, 6530</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <a href="/reservations" class="group bg-[var(--primary-color)] rounded-2xl p-6 hover:bg-[var(--primary-button-hover-bg-color)] transition-all duration-300 hover:shadow-2xl hover:shadow-[var(--primary-color)]/30 hover:-translate-y-2">
+            <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <i class="fa-solid fa-calendar-check text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-white mb-2">Book a Table</h3>
+            <p class="text-white/80 text-sm">Reserve your spot for lunch or dinner</p>
+          </a>
+
+          <a href="/menu" class="group bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border border-white/20">
+            <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <i class="fa-solid fa-utensils text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-white mb-2">View Menu</h3>
+            <p class="text-white/80 text-sm">Explore our full food & drink selection</p>
+          </a>
+
+          <a href="/contact" class="group bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border border-white/20">
+            <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <i class="fa-solid fa-directions text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-white mb-2">Get Directions</h3>
+            <p class="text-white/80 text-sm">Find us in Blanco, George</p>
+          </a>
+
+          <a href="/hours" class="group bg-white/10 backdrop-blur-sm rounded-2xl p-6 hover:bg-white/20 transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 border border-white/20">
+            <div class="w-14 h-14 bg-white/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <i class="fa-solid fa-clock text-white text-2xl"></i>
+            </div>
+            <h3 class="text-xl font-[var(--font-family-heading)] font-bold text-white mb-2">View Hours</h3>
+            <p class="text-white/80 text-sm">Open daily (Closed Mondays)</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="global-footer" class="code-section bg-[var(--dark-background-color)] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        <div class="sm:col-span-2 lg:col-span-1">
+          <a href="/" class="inline-block mb-6" data-logo="">
+            <img src="https://assets.ls-assets.com/uploads/5c41b937-7651-4a29-8b50-684559d4df08/1c4796ec-588f-4644-a7aa-2d791a5ca5b6.png?w=768" alt="Bain's Bench Eatery & Bar" class="h-14 w-auto">
+          </a>
+          <p class="text-white/70 mb-6">Where good food, cold drinks, friends and families meet.</p>
+          <div class="flex gap-4">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[var(--primary-color)] transition-colors">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-[var(--primary-color)] transition-colors">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-[var(--font-family-heading)] font-bold text-lg mb-4">Quick Links</h4>
+          <ul class="space-y-3">
+            <li><a href="/menu" class="text-white/70 hover:text-[var(--primary-color)] transition-colors">Menu</a></li>
+            <li><a href="/specials" class="text-white/70 hover:text-[var(--primary-color)] transition-colors">Specials</a></li>
+            <li><a href="/entertainment" class="text-white/70 hover:text-[var(--primary-color)] transition-colors">Entertainment</a></li>
+            <li><a href="/gallery" class="text-white/70 hover:text-[var(--primary-color)] transition-colors">Gallery</a></li>
+            <li><a href="/reviews" class="text-white/70 hover:text-[var(--primary-color)] transition-colors">Reviews</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-[var(--font-family-heading)] font-bold text-lg mb-4">Information</h4>
+          <ul class="space-y-3">
+            <li><a href="/about" class="text-white/70 hover:text-[var(--primary-color)] transition-colors">About Us</a></li>
+            <li><a href="/contact" class="text-white/70 hover:text-[var(--primary-color)] transition-colors">Contact</a></li>
+            <li><a href="/hours" class="text-white/70 hover:text-[var(--primary-color)] transition-colors">Opening Hours</a></li>
+            <li><a href="/reservations" class="text-white/70 hover:text-[var(--primary-color)] transition-colors">Reservations</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-[var(--font-family-heading)] font-bold text-lg mb-4">Contact Us</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <i class="fa-solid fa-location-dot text-[var(--primary-color)] mt-1"></i>
+              <span class="text-white/70">R404, Blanco, George, 6530</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-phone text-[var(--primary-color)]"></i>
+              <a href="tel:0441100911" class="text-white/70 hover:text-[var(--primary-color)] transition-colors">044 110 0911</a>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-clock text-[var(--primary-color)]"></i>
+              <span class="text-white/70">Open 9am - 9pm</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <i class="fa-solid fa-ban text-[var(--primary-color)]"></i>
+              <span class="text-white/70">Closed Mondays</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <p class="text-white/50 text-sm text-center sm:text-left">© 2024 Bain's Bench Eatery & Bar. All rights reserved.</p>
+          <div class="flex items-center gap-6 text-sm">
+            <a href="#" class="text-white/50 hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" class="text-white/50 hover:text-white transition-colors">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Menu JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      
+      if (mobileMenuToggle && mobileMenu) {
+        mobileMenuToggle.addEventListener('click', function() {
+          mobileMenu.classList.toggle('hidden');
+          
+          // Update icon
+          const svg = mobileMenuToggle.querySelector('svg');
+          if (mobileMenu.classList.contains('hidden')) {
+            svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>';
+          } else {
+            svg.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>';
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
